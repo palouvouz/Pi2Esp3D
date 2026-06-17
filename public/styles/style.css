@@ -1,0 +1,83 @@
+/* style.css
+ Κοινό αρχείο CSS για όλο το project Pi2Esp3D 
+ Modern, Smooth & Glassmorphism Aesthetics
+*/
+
+html {
+    scroll-behavior: smooth;
+}
+
+body { 
+    background-color: #101b35; 
+    color: #f8fafc; 
+    display: flex; 
+    flex-direction: column; 
+    min-height: 100vh; 
+    overflow-x: hidden;
+}
+
+/* Ομαλή και ομοιόμορφη επιλογή κειμένου */
+::selection {
+    background-color: rgba(0, 174, 255, 0.4); /* Brand Accent */
+    color: #ffffff;
+}
+
+/* --- Εφέ κειμένου με Κινούμενο (Animated) Gradient --- */
+.gradient-text { 
+    background: linear-gradient(to right, #2dd4bf, #3b82f6, #2dd4bf); 
+    background-size: 200% auto;
+    -webkit-background-clip: text; 
+    -webkit-text-fill-color: transparent; 
+    animation: textShine 4s linear infinite;
+}
+
+@keyframes textShine {
+    to {
+        background-position: 200% center;
+    }
+}
+
+/* --- Βελτιωμένο Εφέ "Γυαλιού" (Glassmorphism) --- */
+.glass-card { 
+    background: rgba(30, 41, 59, 0.45); 
+    backdrop-filter: blur(16px); 
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08); 
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease-in-out;
+}
+
+/* Απαλό glow effect όταν κάνουμε hover πάνω σε glass-cards */
+a.glass-card:hover, 
+div.glass-card:hover {
+    border-color: rgba(24, 126, 204, 0.3);
+    box-shadow: 0 8px 32px 0 rgba(20, 184, 166, 0.15);
+}
+
+/* Εξαίρεση για το navbar: το κρατάμε σταθερό χωρίς hover glow */
+nav.glass-card:hover {
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* --- Premium Προσαρμογή του Scrollbar --- */
+::-webkit-scrollbar { 
+    width: 10px; 
+    height: 10px;
+}
+
+::-webkit-scrollbar-track { 
+    background: #0a1122; /* Ελάχιστα πιο σκούρο από το φόντο για βάθος */
+}
+
+::-webkit-scrollbar-thumb { 
+    background: #334155; 
+    border-radius: 8px; 
+    /* Δημιουργεί ένα μικρό "κενό" γύρω από τη μπάρα για πιο φίνο αποτέλεσμα */
+    border: 2px solid #0a1122; 
+    transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover { 
+    background: #1cd1fa; /* Παίρνει το χρώμα του brand (Teal) στο hover! */
+}

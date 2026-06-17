@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Σχετικά & Αρχιτεκτονική | Pi2Esp3D</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: { 
+                          dark: '#0d1326', 
+                          light: '#1e293b', 
+                          accent: '#3b82f6',    // Μπλε
+                          accentHover: '#2563eb' // Πιο σκούρο Μπλε 
+                        }
+                    }
+                  },
+                  animation: { 'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite' }
+                }
+            }
+    </script>
+    
+    <!-- Σύνδεση με το κοινό αρχείο CSS (Απόλυτο Path από τον Server) -->
+    <link rel="stylesheet" href="../styles/style.css">
+</head>
+<body class="antialiased selection:bg-brand-accent selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass-card border-b-0 border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="../" class="flex items-center gap-2">
+                    <i class="fa-solid fa-cube text-brand-accent text-2xl"></i>
+                    <span class="font-bold text-xl tracking-wider">Pi2<span class="text-brand-accent">Esp3D</span></span>
+                </a>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="../" class="hover:text-brand-accent transition-colors px-3 py-2 rounded-md text-sm font-medium">Αρχική</a>
+                        <a href="../story/" class="hover:text-brand-accent transition-colors px-3 py-2 rounded-md text-sm font-medium">Η Ιστορία</a>
+                        <a href="#" class="text-brand-accent px-3 py-2 rounded-md text-sm font-medium">Σχετικά & Αρχιτεκτονική</a>
+                        <a href="../workflow/" class="hover:text-brand-accent transition-colors px-3 py-2 rounded-md text-sm font-medium">Workflow</a>
+                        <a href="../progress/" class="hover:text-brand-accent transition-colors px-3 py-2 rounded-md text-sm font-medium">Πρόοδος</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow pt-24 pb-20">
+        <!-- Page Header -->
+        <header class="pt-12 pb-16 text-center border-b border-slate-800 bg-slate-900/50">
+            <div class="max-w-4xl mx-auto px-4">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Φιλοσοφία & <span class="text-brand-accent">Αρχιτεκτονική</span></h1>
+                <p class="text-xl text-slate-400">Πώς διαχωρίζουμε τα δεδομένα από το UI για μέγιστη σταθερότητα.</p>
+            </div>
+        </header>
+
+        <!-- About Concept -->
+        <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-card p-8 rounded-2xl">
+                    <div class="w-12 h-12 bg-slate-800 rounded-lg flex items-center justify-center text-brand-accent text-2xl mb-6">
+                        <i class="fa-solid fa-desktop-slash"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">PC-Less Εμπειρία</h3>
+                    <p class="text-slate-400">Διαχειριστείτε τις εκτυπώσεις σας απευθείας στο χώρο του εκτυπωτή. Καμία ανάγκη για ανοιχτό υπολογιστή ή πολύπλοκα web interfaces.</p>
+                </div>
+                <div class="glass-card p-8 rounded-2xl">
+                    <div class="w-12 h-12 bg-slate-800 rounded-lg flex items-center justify-center text-brand-accent text-2xl mb-6">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Αποδοτικό Backend</h3>
+                    <p class="text-slate-400">Ο πυρήνας (RPi) είναι καθαρή υποδομή. Γρήγορες απαντήσεις, σταθερότητα και πλήρης απουσία περιττού UI layer στον server.</p>
+                </div>
+                <div class="glass-card p-8 rounded-2xl">
+                    <div class="w-12 h-12 bg-slate-800 rounded-lg flex items-center justify-center text-brand-accent text-2xl mb-6">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Embedded Control</h3>
+                    <p class="text-slate-400">Ένα πλήρες HMI terminal (ESP32) που αποσυνδέει τον 3D εκτυπωτή από εξωτερικές εξαρτήσεις, δίνοντας τον έλεγχο στα χέρια σας.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Architecture Client-Server -->
+        <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold mb-12 text-center">Ανάλυση Client-Server</h2>
+            
+            <div class="grid lg:grid-cols-2 gap-12 items-start">
+                <!-- Server (RPi) -->
+                <div class="glass-card p-8 rounded-3xl border-t-4 border-t-red-500">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="bg-red-500/10 p-4 rounded-full">
+                            <i class="fa-brands fa-raspberry-pi text-5xl text-red-500"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold">Raspberry Pi</h3>
+                            <p class="text-slate-400 text-sm uppercase tracking-wider font-semibold">Data Backend</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-4 text-slate-300">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-brand-accent mt-1"></i>
+                            <span>Λειτουργεί ως κεντρικός <strong>File Server</strong> για όλα τα G-code αρχεία.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-brand-accent mt-1"></i>
+                            <span>Εκθέτει ένα εξαιρετικά ελαφρύ <strong>Flask API</strong>.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-brand-accent mt-1"></i>
+                            <span>Παρέχει δύο βασικά endpoints: Λίστα Αρχείων (JSON μορφή) και Streaming Download.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-brand-accent mt-1"></i>
+                            <span>Καθαρή υποδομή χωρίς γραφικά: 100% αφιερωμένο στην ανταπόκριση των requests.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Client (ESP32) -->
+                <div class="glass-card p-8 rounded-3xl border-t-4 border-t-blue-500">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="bg-blue-500/10 p-4 rounded-full">
+                            <i class="fa-solid fa-mobile-screen-button text-5xl text-blue-500"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold">ESP32-S3 (4.3" Touch)</h3>
+                            <p class="text-slate-400 text-sm uppercase tracking-wider font-semibold">HMI Frontend</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-4 text-slate-300">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-brand-accent mt-1"></i>
+                            <span>Αποτελεί το <strong>Embedded HMI Terminal</strong> (διεπαφή χρήστη).</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-brand-accent mt-1"></i>
+                            <span>Επικοινωνεί μέσω <strong>Wi-Fi</strong> απευθείας με το API του Raspberry Pi.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-brand-accent mt-1"></i>
+                            <span>Μετατρέπει τα JSON δεδομένα σε ένα ρεαλιστικό, εύχρηστο <strong>UI File Manager</strong>.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-brand-accent mt-1"></i>
+                            <span>Εκτελεί τοπική αποθήκευση στην <strong>MicroSD</strong> για μελλοντική εκτύπωση.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hardware Bill of Materials (BoM) -->
+        <section class="py-16 border-t border-slate-800 bg-slate-900/30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold mb-12 text-center">Απαιτούμενος Εξοπλισμός <span class="text-brand-accent">(BoM)</span></h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    
+                    <!-- BoM Item: Server -->
+                    <div class="glass-card p-8 rounded-2xl flex flex-col relative overflow-hidden group">
+                        <!-- Decorative Background Blur -->
+                        <div class="absolute -right-10 -top-10 w-40 h-40 bg-red-500/10 rounded-full blur-3xl transition-all duration-500 group-hover:bg-red-500/20"></div>
+                        
+                        <div class="bg-slate-800/80 w-14 h-14 rounded-xl flex items-center justify-center mb-6 text-red-500 text-3xl shadow-lg relative z-10 border border-slate-700">
+                            <i class="fa-brands fa-raspberry-pi"></i>
+                        </div>
+                        
+                        <h3 class="text-2xl font-bold mb-2 relative z-10">Raspberry Pi <span class="text-sm font-medium text-slate-400 bg-slate-800 px-2 py-1 rounded ml-2 uppercase tracking-wider">Server</span></h3>
+                        <p class="text-slate-400 text-sm mb-6 relative z-10">Κεντρικός υπολογιστής διαχείρισης, αποθήκευσης και μετάδοσης αρχείων G-code.</p>
+                        
+                        <div class="space-y-3 relative z-10 bg-slate-900/50 p-4 rounded-xl border border-slate-800">
+                            <div class="flex items-start">
+                                <i class="fa-solid fa-microchip text-slate-500 mt-1 mr-3 w-4"></i>
+                                <div>
+                                    <span class="block text-xs text-slate-500 font-bold uppercase">Ελαχιστες Απαιτησεις</span>
+                                    <span class="text-sm text-slate-200">Raspberry Pi 4 - Model B (2GB RAM)</span>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fa-solid fa-rocket text-brand-accent mt-1 mr-3 w-4"></i>
+                                <div>
+                                    <span class="block text-xs text-brand-accent font-bold uppercase">Προτεινομενο</span>
+                                    <span class="text-sm text-white font-medium">Raspberry Pi 5 (16GB RAM)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BoM Item: UI/UX Screen -->
+                    <div class="glass-card p-8 rounded-2xl flex flex-col relative overflow-hidden group">
+                        <!-- Decorative Background Blur -->
+                        <div class="absolute -right-10 -top-10 w-40 h-40 bg-blue-500/10 rounded-full blur-3xl transition-all duration-500 group-hover:bg-blue-500/20"></div>
+                        
+                        <div class="bg-slate-800/80 w-14 h-14 rounded-xl flex items-center justify-center mb-6 text-blue-500 text-2xl shadow-lg relative z-10 border border-slate-700">
+                            <i class="fa-solid fa-display"></i>
+                        </div>
+                        
+                        <h3 class="text-2xl font-bold mb-2 relative z-10">Waveshare ESP32-S3 <span class="text-sm font-medium text-slate-400 bg-slate-800 px-2 py-1 rounded ml-2 uppercase tracking-wider">HMI</span></h3>
+                        <p class="text-slate-400 text-sm mb-6 relative z-10">Αυτόνομη οθόνη αφής με ενσωματωμένο μικροελεγκτή. Αναλαμβάνει όλο το UI & UX.</p>
+                        
+                        <div class="space-y-3 relative z-10 bg-slate-900/50 p-4 rounded-xl border border-slate-800 mb-6">
+                            <div class="flex items-start">
+                                <i class="fa-solid fa-expand text-slate-500 mt-1 mr-3 w-4"></i>
+                                <div>
+                                    <span class="block text-xs text-slate-500 font-bold uppercase">Μέγεθος / Τυπος</span>
+                                    <span class="text-sm text-slate-200">Touch IPS LCD – 4.3 ίντσες</span>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fa-solid fa-border-all text-slate-500 mt-1 mr-3 w-4"></i>
+                                <div>
+                                    <span class="block text-xs text-slate-500 font-bold uppercase">Ανάλυση</span>
+                                    <span class="text-sm text-slate-200">800 × 480 pixels</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Link -->
+                        <a href="https://www.waveshare.com/wiki/ESP32-S3-Touch-LCD-4.3" target="_blank" rel="noopener noreferrer" class="mt-auto relative z-10 flex items-center justify-center w-full gap-2 py-2.5 bg-blue-500/10 text-blue-400 rounded-lg hover:bg-blue-500/20 hover:text-blue-300 transition-colors border border-blue-500/20 text-sm font-medium">
+                            <i class="fa-solid fa-link"></i> Προβολή στο Waveshare Wiki
+                        </a>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 py-8 border-t border-slate-900 text-center mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-slate-500 text-sm">
+                Pi2Esp3D &copy; 2026 | Σχεδιασμένο για βελτιστοποιημένα 3D Printing Workflows | Powered and developed by <a href="https://palouvouz15.web.app" class="text-brand-accent hover:text-brand-accentHover underline" target="_blank">Palouvouz</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

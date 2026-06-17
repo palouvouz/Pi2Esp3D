@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Η Ιστορία | Pi2Esp3D</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: { 
+                          dark: '#0d1326', 
+                          light: '#1e293b', 
+                          accent: '#3b82f6',    // Μπλε
+                          accentHover: '#2563eb' // Πιο σκούρο Μπλε 
+                        }
+                    }
+                  },
+                  animation: { 'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite' }
+                }
+            }
+    </script>
+    
+    <!-- Σύνδεση με το κοινό αρχείο CSS -->
+    <link rel="stylesheet" href="/public/styles/style.css">
+</head>
+<body class="antialiased selection:bg-brand-accent selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass-card border-b-0 border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="/public/" class="flex items-center gap-2">
+                    <i class="fa-solid fa-cube text-brand-accent text-2xl"></i>
+                    <span class="font-bold text-xl tracking-wider">Pi2<span class="text-brand-accent">Esp3D</span></span>
+                </a>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-6">
+                        <a href="../" class="hover:text-brand-accent transition-colors px-3 py-2 rounded-md text-sm font-medium">Αρχική</a>
+                        <a href="#" class="text-brand-accent px-3 py-2 rounded-md text-sm font-medium">Η Ιστορία</a>
+                        <a href="../about/" class="hover:text-brand-accent transition-colors px-3 py-2 rounded-md text-sm font-medium">Σχετικά & Αρχιτεκτονική</a>
+                        <a href="../workflow/" class="hover:text-brand-accent transition-colors px-3 py-2 rounded-md text-sm font-medium">Workflow</a>
+                        <a href="../progress/" class="hover:text-brand-accent transition-colors px-3 py-2 rounded-md text-sm font-medium">Πρόοδος</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow pt-24 pb-20">
+        
+        <!-- Hero Header -->
+        <header class="pt-12 pb-12 text-center border-b border-slate-800 bg-slate-900/50">
+            <div class="max-w-4xl mx-auto px-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-card text-xs text-brand-accent mb-4">
+                    <i class="fa-solid fa-lightbulb"></i> Το ξεκίνημα
+                </div>
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Πώς γεννήθηκε το <span class="text-brand-accent">Pi2Esp3D</span></h1>
+                <p class="text-lg text-slate-400">Το πρόβλημα, η σκέψη και η λύση πίσω από την αρχιτεκτονική.</p>
+            </div>
+        </header>
+
+        <!-- Story Article -->
+        <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-slate-300 leading-relaxed text-lg space-y-12">
+            
+            <!-- Το Πρόβλημα -->
+            <section class="glass-card p-8 md:p-10 rounded-3xl relative overflow-hidden">
+                <div class="absolute -right-10 -top-10 w-40 h-40 bg-red-500/10 rounded-full blur-3xl"></div>
+                <h2 class="text-2xl font-bold text-white mb-6 flex items-center gap-3">
+                    <i class="fa-solid fa-triangle-exclamation text-red-400"></i> Το Πρόβλημα
+                </h2>
+                <div class="space-y-4">
+                    <p>
+                        Όποιος ασχολείται σοβαρά με το 3D Printing γνωρίζει τον «βραχνά» της μεταφοράς των G-Code αρχείων. Η παραδοσιακή μέθοδος της κάρτας SD ("βάλε-βγάλε" από το PC στον εκτυπωτή) είναι χρονοβόρα, ειδικά όταν κάνεις διαρκώς μικροδιορθώσεις στο slicer.
+                    </p>
+                    <p>
+                        Από την άλλη, συστήματα όπως το OctoPrint είναι εξαιρετικά, αλλά απαιτούν να έχεις ανοιχτό ένα Web Interface σε κάποια οθόνη ή υπολογιστή. Πολλές φορές, όταν βρίσκεσαι μπροστά στον εκτυπωτή, το μόνο που θέλεις είναι <strong>μια απλή, αξιόπιστη οθόνη αφής</strong> να επιλέξεις το αρχείο σου και να πατήσεις "Print". Χωρίς browsers, χωρίς καθυστερήσεις.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Η Σύλληψη της Ιδέας -->
+            <section class="glass-card p-8 md:p-10 rounded-3xl relative overflow-hidden">
+                <div class="absolute -left-10 -bottom-10 w-40 h-40 bg-brand-accent/10 rounded-full blur-3xl"></div>
+                <h2 class="text-2xl font-bold text-white mb-6 flex items-center gap-3">
+                    <i class="fa-solid fa-brain text-brand-accent"></i> Η Σύλληψη της Ιδέας
+                </h2>
+                <div class="space-y-4">
+                    <p>
+                        Η σκέψη ήταν απλή: <em>«Πώς μπορώ να έχω την ασφάλεια και τον αποθηκευτικό χώρο ενός Server, αλλά την αμεσότητα μιας ενσωματωμένης (embedded) οθόνης;»</em>
+                    </p>
+                    <p>
+                        Η απάντηση ήρθε διαχωρίζοντας εντελώς το Backend από το Frontend. 
+                        Αποφάσισα να χρησιμοποιήσω ένα <strong>Raspberry Pi</strong> αποκλειστικά ως "αποθήκη" (File Server), το οποίο απλώς θα σερβίρει αρχεία γρήγορα. Εκεί δεν χρειαζόμουν γραφικά (UI), μόνο ωμά δεδομένα μέσω ενός Flask API.
+                    </p>
+                    <p>
+                        Για την αλληλεπίδραση (το UI), επέλεξα μια οθόνη αφής <strong>Waveshare ESP32-S3 4.3"</strong>. Ο ρόλος της; Να μιλάει με το Raspberry Pi μέσω Wi-Fi, να κατεβάζει το G-Code και να το σώζει στην δική της, τοπική κάρτα MicroSD, ώστε η εκτύπωση να γίνεται τοπικά με 100% ασφάλεια, ακόμα κι αν κοπεί το δίκτυο!
+                    </p>
+                </div>
+            </section>
+
+            <!-- Η Τεχνική Πρόκληση (Streaming) -->
+            <section class="glass-card p-8 md:p-10 rounded-3xl relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-blue-500/10 rounded-full blur-3xl"></div>
+                <h2 class="text-2xl font-bold text-white mb-6 flex items-center gap-3">
+                    <i class="fa-solid fa-microchip text-blue-400"></i> Η Τεχνική Πρόκληση
+                </h2>
+                <div class="space-y-4">
+                    <p>
+                        Το μεγάλο "στοίχημα" του project ήταν η μνήμη RAM του ESP32. Τα αρχεία G-Code, ειδικά σε υψηλές αναλύσεις, μπορούν εύκολα να ξεπεράσουν τα 50MB ή 100MB. Το ESP32 θα "κράσαρε" αμέσως αν προσπαθούσε να φορτώσει όλο το αρχείο στη μνήμη του.
+                    </p>
+                    <div class="bg-slate-900/80 p-5 rounded-xl border border-slate-700 font-mono text-sm text-slate-400 my-4">
+                        Λύση: <span class="text-brand-accent">HTTP Streaming & Chunking.</span>
+                    </div>
+                    <p>
+                        Έτσι γράφτηκε ο αλγόριθμος του <strong>Pi2Esp3D</strong>. Το ESP32 ζητάει το αρχείο, διαβάζει τα δεδομένα "κομμάτι-κομμάτι" (π.χ. ανά 4KB) από το δίκτυο και τα γράφει <em>απευθείας</em> στην κάρτα SD του. Η RAM λειτουργεί αυστηρά ως γέφυρα, εξασφαλίζοντας μηδενικά crashes, ανεξαρτήτως του μεγέθους του αρχείου!
+                    </p>
+                </div>
+            </section>
+
+        </article>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 py-8 border-t border-slate-900 text-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-slate-500 text-sm">
+                Pi2Esp3D &copy; 2026 | Σχεδιασμένο για βελτιστοποιημένα 3D Printing Workflows | Powered and developed by <a href="https://palouvouz15.web.app" class="text-brand-accent hover:text-brand-accentHover underline" target="_blank">Palouvouz</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
